@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecureVault</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header><h1>SecureVault</h1><div id="session" class="row" hidden>
+    <button id="export">Guardar copia</button><button id="change">Cambiar clave</button><button id="lock">Bloquear</button>
+  </div></header>
+  <main>
+    <p id="status" role="status"></p>
+
+    <form id="create" class="card narrow" hidden>
+      <h2>Crea tu bóveda</h2>
+      <p class="soft">Nadie puede recuperar tu clave maestra: guárdala bien. Una frase de cuatro o más palabras es fácil de recordar y difícil de adivinar.</p>
+      <label>Clave maestra (mínimo 12 caracteres)<input name="password" type="password" autocomplete="new-password" required></label>
+      <label>Repite la clave maestra<input name="again" type="password" autocomplete="new-password" required></label>
+      <label class="check"><input name="useFile" type="checkbox"> Exigir también un archivo llave. Se descargará: guárdalo en una USB, porque sin él no podrás entrar.</label>
+      <label id="v1" hidden>Encontré tu bóveda anterior. Escribe su clave maestra para traer los datos<input name="old" type="password" autocomplete="off"></label>
+      <button class="main">Crear bóveda</button>
+      <button type="button" id="import">Abrir una copia guardada</button>
+    </form>
+
+    <form id="unlock" class="card narrow" hidden>
+      <h2>Abre tu bóveda</h2>
+      <label>Clave maestra<input name="password" type="password" autocomplete="current-password" required></label>
+      <label id="needsFile" hidden>Archivo llave<input name="keyFile" type="file"></label>
+      <button class="main">Abrir</button>
+    </form>
+
+    <section id="vault" hidden>
+      <div class="row spread">
+        <input id="search" type="search" placeholder="Buscar sitio o usuario" aria-label="Buscar">
+        <div class="row"><button id="review">Revisar contraseñas</button><button id="add" class="main">Agregar</button></div>
+      </div>
+      <ul id="entries"></ul>
+      <p id="empty" class="soft">Aquí aparecerán tus contraseñas. Pulsa Agregar para guardar la primera.</p>
+    </section>
+  </main>
+  <footer class="soft">Created By: Carlos Atencia</footer>
+
+  <dialog id="editor"><form method="dialog">
+    <h2>Contraseña guardada</h2>
+    <label>Sitio<input name="site" required maxlength="200"></label>
+    <label>Usuario<input name="user" maxlength="200" autocomplete="off"></label>
+    <label>Contraseña<input name="password" required maxlength="500" autocomplete="off" spellcheck="false"></label>
+    <div class="row"><button type="button" id="generate">Generar</button><button type="button" id="leaked">¿Está filtrada?</button></div>
+    <p id="hint" role="status" class="soft"></p>
+    <div class="row"><button class="main" value="save">Guardar</button><button value="cancel" formnovalidate>Cancelar</button></div>
+  </form></dialog>
+
+  <dialog id="rekey"><form method="dialog">
+    <h2>Cambiar la clave maestra</h2>
+    <p class="soft">Se cifra todo de nuevo con otra llave. Las copias que ya guardaste seguirán abriendo con la clave anterior.</p>
+    <label>Clave actual<input name="current" type="password" autocomplete="current-password" required></label>
+    <label>Clave nueva (mínimo 12 caracteres)<input name="password" type="password" autocomplete="new-password" required></label>
+    <div class="row"><button class="main" value="save">Cambiar</button><button value="cancel" formnovalidate>Cancelar</button></div>
+  </form></dialog>
+
+  <input id="importFile" type="file" accept=".vault,.json" hidden>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
